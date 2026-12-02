@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Ensamble y Prueba Funcional (RF-04, RF-06)</h3>
+<div class="card mb-4 shadow-sm">
+    <div class="card-header fw-bold">Registrar Bocina Producida</div>
+    <div class="card-body">
+        <form method="POST" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Número de Serie (Único)</label>
+                <input type="text" name="numero_serie" class="form-control" placeholder="SN-NOVA-000501" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Orden de Producción</label>
+                <select name="id_orden" class="form-select" required>
+                    {% for o in ordenes %}
+                    <option value="{{ o.id_orden }}">{{ o.codigo_orden }} - {{ o.modelo }} {{ o.color }} ({{ o.linea }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Turno</label>
+                <select name="turno" class="form-select">
+                    <option>Turno 1</option><option>Turno 2</option><option>Tiempo extra</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Prueba Funcional (Audio/BT/Carga)</label>
+                <select name="resultado_prueba" class="form-select">
+                    <option value="APROBADO">APROBADO</option>
+                    <option value="NO APROBADO">NO APROBADO</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Registrar Unidad y Serie</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header fw-bold">Últimas Unidades Registradas</div>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr><th>Serie</th><th>Orden</th><th>Modelo</th><th>Línea</th><th>Turno</th><th>Prueba Funcional</th><th>Estado Actual</th></tr>
+            </thead>
+            <tbody>
+                {% for u in unidades %}
+                <tr>
+                    <td><strong>{{ u.numero_serie }}</strong></td><td>{{ u.codigo_orden }}</td><td>{{ u.modelo }} ({{ u.color }})</td>
+                    <td>{{ u.linea }}</td><td>{{ u.turno }}</td><td>{{ u.resultado_prueba }}</td><td><span class="badge bg-secondary">{{ u.estado }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

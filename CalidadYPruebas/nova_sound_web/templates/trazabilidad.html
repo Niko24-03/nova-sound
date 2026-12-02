@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Consulta de Trazabilidad Individual (RF-13)</h3>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <form method="GET" class="row g-2">
+            <div class="col-md-9">
+                <input type="text" name="serie" value="{{ busqueda }}" class="form-control form-control-lg" placeholder="Ingresa el Número de Serie (ej. SN-NOVA-000001)" required>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary btn-lg w-100">Rastrear Unidad</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if unidad %}
+<div class="card mb-4 border-primary shadow-sm">
+    <div class="card-header bg-primary text-white fw-bold">
+        Historial Completo: {{ unidad.numero_serie }}
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Orden de Producción:</strong> {{ unidad.codigo_orden }} ({{ unidad.cliente }})</p>
+                <p><strong>Modelo y Color:</strong> {{ unidad.modelo }} - {{ unidad.color }}</p>
+                <p><strong>Línea y Turno:</strong> {{ unidad.linea }} | {{ unidad.turno }}</p>
+                <p><strong>Fecha Ensamble:</strong> {{ unidad.fecha_ensamble }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Prueba Funcional:</strong> {{ unidad.resultado_prueba }} ({{ unidad.fecha_prueba }})</p>
+                <p><strong>Estado Actual:</strong> <span class="badge bg-success">{{ unidad.estado }}</span></p>
+                <p><strong>Caja Asignada:</strong> {{ unidad.codigo_caja or 'Sin empacar' }} ({{ unidad.estado_caja or '-' }})</p>
+                <p><strong>Embarque:</strong> {{ unidad.embarque or 'Sin embarcar' }} ({{ unidad.estado_embarque or '-' }})</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header fw-bold">Historial de Inspecciones de Calidad</div>
+    <table class="table table-bordered mb-0">
+        <thead>
+            <tr><th>Fecha</th><th>Inspector</th><th>Resultado</th><th>Categoría Defecto</th><th>Descripción</th><th>Disposición</th></tr>
+        </thead>
+        <tbody>
+            {% for i in inspecciones %}
+            <tr>
+                <td>{{ i.fecha_inspeccion }}</td><td>{{ i.inspector }}</td><td>{{ i.resultado }}</td>
+                <td>{{ i.categoria_defecto or '-' }}</td><td>{{ i.descripcion_defecto or '-' }}</td><td>{{ i.disposicion }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">Sin inspecciones registradas aún.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

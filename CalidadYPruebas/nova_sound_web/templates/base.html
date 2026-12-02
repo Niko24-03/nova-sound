@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA SOUND - Control de Producción y Trazabilidad</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+    {% if session.get('id_usuario') %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{{ url_for('dashboard') }}">NOVA SOUND</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Inicio</a></li>
+                    {% if session.get('rol') in ['Líder de línea', 'Subgerente de Producción', 'Gerente de Producción', 'Gerente de Planta', 'Administrador'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('ordenes') }}">Órdenes</a></li>
+                    {% endif %}
+                    {% if session.get('rol') in ['Operador', 'Líder de línea', 'Administrador'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('produccion') }}">Producción</a></li>
+                    {% endif %}
+                    {% if session.get('rol') in ['Inspector de Calidad', 'Administrador'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('calidad') }}">Calidad</a></li>
+                    {% endif %}
+                    {% if session.get('rol') in ['Almacén/Empaque', 'Subgerente de Producción', 'Administrador'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('empaque') }}">Empaque</a></li>
+                    {% endif %}
+                    {% if session.get('rol') in ['Almacén/Empaque', 'Gerente de Planta', 'Administrador'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('embarques') }}">Embarques</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('trazabilidad') }}">Trazabilidad</a></li>
+                    {% if session.get('rol') in ['Líder de línea', 'Subgerente de Producción', 'Gerente de Producción', 'Gerente de Planta', 'Administrador'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('cierres') }}">Cierre Turno</a></li>
+                    {% endif %}
+                    {% if session.get('rol') in ['Subgerente de Producción', 'Gerente de Producción', 'Gerente de Planta', 'Administrador'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('auditoria') }}">Auditoría</a></li>
+                    {% endif %}
+                </ul>
+                <span class="navbar-text text-white me-3">
+                    {{ session.get('nombre') }} <span class="badge bg-primary">{{ session.get('rol') }}</span>
+                </span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">Salir</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+    <script src="https://jsdelivr.net"></script>
+</body>
+</html>

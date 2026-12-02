@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Bitácora de Auditoría del Sistema (RF-16, RN-08)</h3>
+<div class="card shadow-sm">
+    <div class="card-header fw-bold">Registro Inmutable de Cambios Críticos</div>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered mb-0">
+            <thead class="table-dark">
+                <tr><th>Fecha/Hora</th><th>Usuario (Rol)</th><th>Tabla</th><th>ID Reg.</th><th>Acción</th><th>Anterior</th><th>Nuevo</th><th>Motivo</th></tr>
+            </thead>
+            <tbody>
+                {% for l in logs %}
+                <tr>
+                    <td>{{ l.fecha }}</td>
+                    <td>{{ l.usuario }} <small class="text-muted">({{ l.rol }})</small></td>
+                    <td>{{ l.tabla_afectada }}</td>
+                    <td>{{ l.id_registro }}</td>
+                    <td><span class="badge bg-secondary">{{ l.accion }}</span></td>
+                    <td>{{ l.valor_anterior }}</td>
+                    <td>{{ l.valor_nuevo }}</td>
+                    <td>{{ l.motivo }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

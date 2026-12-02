@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center">
+                <h4 class="mb-0">NOVA SOUND</h4>
+                <small>Sistema de Control de Producción y Calidad</small>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Correo Institucional</label>
+                        <input type="email" name="correo" class="form-control" placeholder="usuario08@novasound.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" name="password" class="form-control" placeholder="123456" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+                </form>
+                <hr>
+                <small class="text-muted">
+                    <strong>Usuarios de prueba (Clave: 123456):</strong><br>
+                    Operador: <code>usuario01@novasound.com</code><br>
+                    Líder: <code>usuario02@novasound.com</code> | Calidad: <code>usuario03@novasound.com</code><br>
+                    Almacén: <code>usuario04@novasound.com</code> | Admin: <code>usuario08@novasound.com</code>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

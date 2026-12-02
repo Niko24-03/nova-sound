@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Panel General de Planta</h3>
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h6>Órdenes Activas</h6>
+                <h2>{{ ordenes_activas }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success">
+            <div class="card-body">
+                <h6>Unidades Liberadas</h6>
+                <h2>{{ unidades_liberadas }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-danger">
+            <div class="card-body">
+                <h6>Retrabajo / Retención / Scrap</h6>
+                <h2>{{ unidades_rechazadas }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-secondary">
+            <div class="card-body">
+                <h6>Cajas Cerradas Listas</h6>
+                <h2>{{ cajas_listas }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header fw-bold">Avance de Últimas Órdenes de Producción</div>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Folio</th><th>Cliente</th><th>Modelo</th><th>Color</th><th>Línea</th><th>Avance</th><th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in resumen_ordenes %}
+                <tr>
+                    <td><strong>{{ o.codigo_orden }}</strong></td>
+                    <td>{{ o.cliente }}</td>
+                    <td>{{ o.modelo }}</td>
+                    <td>{{ o.color }}</td>
+                    <td>{{ o.linea }}</td>
+                    <td>{{ o.producidas }} / {{ o.cantidad_objetivo }}</td>
+                    <td><span class="badge bg-info text-dark">{{ o.estado }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

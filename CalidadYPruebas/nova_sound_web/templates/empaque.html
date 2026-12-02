@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Gestión de Embarques (RF-12, RN-07)</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">1. Crear Orden de Embarque</div>
+            <div class="card-body">
+                <form method="POST" class="row g-2">
+                    <input type="hidden" name="accion" value="crear">
+                    <div class="col-md-5">
+                        <label class="form-label">Referencia</label>
+                        <input type="text" name="referencia" class="form-control" placeholder="EMB-0100" required>
+                    </div>
+                    <div class="col-md-7">
+                        <label class="form-label">Cliente</label>
+                        <select name="id_cliente" class="form-select">
+                            {% for cl in clientes %}
+                            <option value="{{ cl.id_cliente }}">{{ cl.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12 mt-2">
+                        <button type="submit" class="btn btn-primary w-100">Crear Embarque</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">2. Asignar Caja Cerrada a Embarque</div>
+            <div class="card-body">
+                <form method="POST" class="row g-2">
+                    <input type="hidden" name="accion" value="asignar_caja">
+                    <div class="col-md-6">
+                        <label class="form-label">Embarque en Preparación</label>
+                        <select name="id_embarque" class="form-select" required>
+                            {% for e in embarques if e.estado in ['Preparación', 'Listo'] %}
+                            <option value="{{ e.id_embarque }}">{{ e.referencia }} - {{ e.cliente }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Caja Cerrada Disponible</label>
+                        <select name="id_caja" class="form-select" required>
+                            {% for cc in cajas_cerradas %}
+                            <option value="{{ cc.id_caja }}">{{ cc.codigo_caja }} ({{ cc.modelo }} - {{ cc.cliente }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12 mt-2">
+                        <button type="submit" class="btn btn-success w-100">Asociar Caja Cerrada</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header fw-bold">Embarques Registrados</div>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr><th>Referencia</th><th>Cliente</th><th>Cajas Asignadas</th><th>Preparación</th><th>Salida</th><th>Estado</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+                {% for e in embarques %}
+                <tr>
+                    <td><strong>{{ e.referencia }}</strong></td><td>{{ e.cliente }}</td><td>{{ e.total_cajas }}</td>
+                    <td>{{ e.fecha_preparacion }}</td><td>{{ e.fecha_salida or 'Pendiente' }}</td>
+                    <td><span class="badge bg-primary">{{ e.estado }}</span></td>
+                    <td>
+                        {% if e.estado in ['Preparación', 'Listo'] %}
+                        <form method="POST">
+                            <input type="hidden" name="accion" value="enviar">
+                            <input type="hidden" name="id_embarque" value="{{ e.id_embarque }}">
+                            <button class="btn btn-success btn-sm">Despachar Salida</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

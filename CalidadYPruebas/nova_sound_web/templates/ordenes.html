@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Gestión de Órdenes de Producción</h3>
+<div class="card mb-4 shadow-sm">
+    <div class="card-header fw-bold">Nueva Orden de Producción (RF-03)</div>
+    <div class="card-body">
+        <form method="POST" class="row g-3">
+            <input type="hidden" name="accion" value="crear">
+            <div class="col-md-2">
+                <label class="form-label">Código Orden</label>
+                <input type="text" name="codigo_orden" class="form-control" placeholder="OP-0100" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Cliente</label>
+                <select name="id_cliente" class="form-select" required>
+                    {% for c in clientes %}
+                    <option value="{{ c.id_cliente }}">{{ c.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Modelo</label>
+                <select name="modelo" class="form-select">
+                    <option>NS-MINI</option><option>NS-SPORT</option><option>NS-PRO</option><option>NS-MAX</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Color</label>
+                <select name="color" class="form-select">
+                    <option>Negro</option><option>Azul</option><option>Rojo</option><option>Blanco</option><option>Gris</option>
+                </select>
+            </div>
+            <div class="col-md-1">
+                <label class="form-label">Meta</label>
+                <input type="number" name="cantidad_objetivo" class="form-control" min="1" value="50" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Línea</label>
+                <select name="linea" class="form-select">
+                    <option>Línea 1</option><option>Línea 2</option><option>Línea 3</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Fecha Compromiso</label>
+                <input type="date" name="fecha_compromiso" class="form-control" required>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">Guardar Orden</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header fw-bold">Órdenes Registradas</div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Folio</th><th>Cliente</th><th>Modelo</th><th>Color</th><th>Línea</th><th>Producidas/Meta</th><th>Compromiso</th><th>Estado</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+                {% for o in ordenes %}
+                <tr>
+                    <td>{{ o.codigo_orden }}</td><td>{{ o.cliente }}</td><td>{{ o.modelo }}</td><td>{{ o.color }}</td>
+                    <td>{{ o.linea }}</td><td>{{ o.producidas }} / {{ o.cantidad_objetivo }}</td><td>{{ o.fecha_compromiso }}</td>
+                    <td>{{ o.estado }}</td>
+                    <td>
+                        {% if o.estado != 'Cancelada' %}
+                        <form method="POST" class="d-flex gap-1">
+                            <input type="hidden" name="accion" value="cancelar">
+                            <input type="hidden" name="id_orden" value="{{ o.id_orden }}">
+                            <input type="text" name="motivo" class="form-control form-control-sm" placeholder="Motivo" required>
+                            <button class="btn btn-danger btn-sm">Cancelar</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

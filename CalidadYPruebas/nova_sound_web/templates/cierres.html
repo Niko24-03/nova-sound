@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Cierre de Producción por Turno y Línea (RF-14, RF-15)</h3>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-header fw-bold">Generar Cierre Automático (Sin alteración manual de conteos)</div>
+    <div class="card-body">
+        <form method="POST" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Fecha de Operación</label>
+                <input type="date" name="fecha_cierre" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Turno</label>
+                <select name="turno" class="form-select">
+                    <option>Turno 1</option><option>Turno 2</option><option>Tiempo extra</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Línea</label>
+                <select name="linea" class="form-select">
+                    <option>Línea 1</option><option>Línea 2</option><option>Línea 3</option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Observaciones del Líder</label>
+                <input type="text" name="observaciones" class="form-control" placeholder="Incidencias del turno...">
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-dark">Calcular y Cerrar Turno</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header fw-bold d-flex justify-content-between align-items-center">
+        <span>Historial de Cierres (RNF-10: Exportable)</span>
+        <button onclick="window.print()" class="btn btn-outline-secondary btn-sm">Imprimir / Exportar PDF</button>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr><th>Fecha</th><th>Línea</th><th>Turno</th><th>Producido</th><th>Aprobado</th><th>Rechazado</th><th>Líder</th><th>Observaciones</th></tr>
+            </thead>
+            <tbody>
+                {% for c in cierres %}
+                <tr>
+                    <td>{{ c.fecha_cierre }}</td><td>{{ c.linea }}</td><td>{{ c.turno }}</td>
+                    <td><strong>{{ c.total_producido }}</strong></td>
+                    <td class="text-success fw-bold">{{ c.total_aprobado }}</td>
+                    <td class="text-danger fw-bold">{{ c.total_rechazado }}</td>
+                    <td>{{ c.lider }}</td><td>{{ c.observaciones }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
